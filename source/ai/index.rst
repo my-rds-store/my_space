@@ -133,6 +133,20 @@ Claude
 * `Anthropic 文档 <https://docs.anthropic.com/>`_
 * `新功能 <https://code.claude.com/docs/zh-CN/whats-new>`_
 
+* permission-mode
+
+.. code-block:: sh
+
+    claude --permission-mode bypassPermissions   # 等价于 --dangerously-skip-permissions(旧)
+
+    # permission-mode bypassPermissions 是 Claude Code 中权限要求最宽松的一个模式。它等价于 --dangerously-skip-permissions，核心作用是跳过常规的逐项操作审批，让 AI 代理自动执行大部分工具调用，从而实现更高程度的自动化
+    # 适合的场景：
+    #    全自动流水线：在 CI/CD 环境或需要完全无人工干预的自动化脚本中运行 Claude Code。
+    #    隔离的代码实验：在一个可以随时丢弃的容器里，让 Claude 自由地进行大规模重构或代码生成实验。
+    # 
+    # -permission-mode bypassPermissions 是一个为极致自动化设计的强力工具，它用牺牲人工监督来换取效率。它的存在有其合理性，
+    #  但代价是显著的安全风险。 除非你在架构上（如通过容器隔离） 已经为此做好了准备，否则应优先考虑使用更安全的 auto 模式或默认的手动模式。
+
 
 * **Plugins**
 
