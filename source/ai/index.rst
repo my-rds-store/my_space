@@ -133,6 +133,11 @@ Claude
 * `Anthropic 文档 <https://docs.anthropic.com/>`_
 * `新功能 <https://code.claude.com/docs/zh-CN/whats-new>`_
 
+.. toctree::
+   :maxdepth: 1
+
+   claude_settings
+
 * permission-mode
 
 .. code-block:: sh
