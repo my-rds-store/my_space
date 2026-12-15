@@ -30,7 +30,7 @@ Claude Code 权限与 settings.json 配置
 
 优先级从高到低：
 
-#. 企业托管策略 ``managed-settings.json``（Linux 位于 ``/etc/claude-code/``）
+#. 企业托管策略 ``managed-settings.json``，Linux 下位于 ``/etc/claude-code/``
 #. 命令行参数
 #. ``.claude/settings.local.json``
 #. ``.claude/settings.json``
@@ -106,6 +106,61 @@ Claude Code 权限与 settings.json 配置
 
 只影响这一次会话，适合偶尔需要跑一批 adb/网络操作时用。
 等价写法（新参数）：``claude --permission-mode bypassPermissions``。
+
+子代理（subagent）放行 MCP 与 Skill
+====================================
+
+``/subtask`` 启动的子任务/子代理和普通 subagent 走同一套工具与权限机制：
+项目 ``.claude/settings.json`` 的 ``permissions.allow`` 里加上 MCP 工具规则，
+子代理调用 MCP、Skill 时命中同一套权限检查。
+
+MCP 规则写法
+------------
+
+* ``mcp__<server-name>__*`` —— 允许该 MCP server 的所有工具。
+  例如 server 叫 ``freecad``，就写 ``"mcp__freecad__*"`` 。
+* 只允许某个工具：``"mcp__freecad__search_repositories"`` 。
+* 想允许所有 MCP 工具：部分版本支持 ``"mcp__*"`` ，但更稳妥的是按 server
+  写 ``mcp__<server>__*`` 。
+
+示例配置（子代理可调 MCP + Skill）
+----------------------------------
+
+.. code-block:: json
+
+    {
+      "permissions": {
+        "defaultMode": "acceptEdits",
+        "allow": [
+          "Bash",
+          "Read",
+          "Edit",
+          "Write",
+          "NotebookEdit",
+          "WebFetch",
+          "WebSearch",
+          "Agent",
+          "TodoWrite",
+          "Skill",
+          "mcp__freecad__*"
+        ],
+        "additionalDirectories": ["/home/promote/project/2026/o27/模型"]
+      }
+    }
+
+要点
+----
+
+* ``defaultMode: "acceptEdits"`` 只影响文件编辑自动接受 ——
+  **不等于自动允许 MCP 工具调用** ；MCP 是否放行主要看 ``allow`` / ``deny``
+* ``deny`` 优先级高于 ``allow`` ：user/global settings 里 deny 了某个 MCP
+  工具，项目级 allow 也绕不过
+* 如果子代理定义里显式写了 ``tools:`` ，要确保里面包含对应的 MCP 工具，
+  否则子代理本身拿不到该工具
+* Skill 同理：``allow`` 里加 ``"Skill"`` ，子代理即可调用 skill
+* 还要确保 MCP server 已连接：用 ``claude mcp list`` 检查；项目
+  ``.mcp.json`` 里的 server 可能还需要 ``"enableAllProjectMcpServers": true``
+  或手动批准
 
 .. admonition:: ★ Insight
 
