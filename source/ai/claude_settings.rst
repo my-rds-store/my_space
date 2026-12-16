@@ -5,6 +5,54 @@ Claude Code 权限与 settings.json 配置
 记录 Claude Code 权限相关的三种「最大放行」配置方式、各 settings 文件的
 作用域与优先级、子代理放行 MCP / Skill，以及后台 worktree 隔离守卫。
 
+完整版 ``.claude/settings.json`` 示例
+=====================================
+
+把本页各知识点合并到一份项目级配置（``deny`` / ``enableAllProjectMcpServers``
+为可选项，按需删减）：
+
+.. code-block:: json
+
+    {
+      "permissions": {
+        "defaultMode": "acceptEdits",
+        "allow": [
+          "Bash",
+          "Read",
+          "Edit",
+          "Write",
+          "NotebookEdit",
+          "WebFetch",
+          "WebSearch",
+          "Agent",
+          "TodoWrite",
+          "Skill",
+          "mcp__freecad__*"
+        ],
+        "deny": [
+          "Read(~/.ssh/**)",
+          "Read(~/.aws/**)",
+          "Read(**/.env*)",
+          "Bash(rm -rf:*)",
+          "Bash(git push --force:*)"
+        ],
+        "additionalDirectories": ["/home/promote/project/2026/o27/模型"]
+      },
+      "enableAllProjectMcpServers": true,
+      "worktree": {
+        "bgIsolation": "none"
+      }
+    }
+
+对应关系：
+
+* ``defaultMode: "acceptEdits"`` + ``allow`` 白名单 —— 方案二
+* ``Skill`` 与 ``mcp__<server>__*`` —— 子代理放行 MCP / Skill
+* ``deny`` —— 可选保险丝，跨所有 settings 层级优先于 ``allow``
+* ``additionalDirectories`` —— 把权限范围扩到项目目录之外
+* ``enableAllProjectMcpServers`` —— 自动批准项目 ``.mcp.json`` 里的 server
+* ``worktree.bgIsolation: "none"`` —— 关闭后台会话 worktree 隔离守卫
+
 写在哪个文件
 ============
 
