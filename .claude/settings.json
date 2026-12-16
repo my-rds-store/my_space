@@ -11,7 +11,24 @@
       "WebSearch",
       "Agent",
       "TodoWrite",
-      "Skill"
+      "Skill",
+      "mcp__freecad__*"
+    ],
+    "deny": [
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(**/.env*)",
+      "Bash(rm -rf:*)",
+      "Bash(git push --force:*)"
+    ],
+    "additionalDirectories": [
+	    "/home/promote/Documents/my-blogs",
+	    "~/Documents/my_study",
+	    "~/autoware-2.0.0/src/blog/"
     ]
+  },
+  "enableAllProjectMcpServers": true,
+  "worktree": {
+    "bgIsolation": "none"
   }
 }
