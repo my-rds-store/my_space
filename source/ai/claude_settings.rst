@@ -2,8 +2,8 @@
 Claude Code 权限与 settings.json 配置
 ##################################################################
 
-记录 Claude Code 权限相关的三种「最大放行」配置方式，以及各 settings
-文件的作用域与优先级。
+记录 Claude Code 权限相关的三种「最大放行」配置方式、各 settings 文件的
+作用域与优先级、子代理放行 MCP / Skill，以及后台 worktree 隔离守卫。
 
 写在哪个文件
 ============
@@ -161,6 +161,65 @@ MCP 规则写法
 * 还要确保 MCP server 已连接：用 ``claude mcp list`` 检查；项目
   ``.mcp.json`` 里的 server 可能还需要 ``"enableAllProjectMcpServers": true``
   或手动批准
+
+后台会话的 worktree 隔离守卫（bgIsolation）
+============================================
+
+后台会话的 ``Write`` / ``Edit`` 被拦截，通常是 Claude Code 判定当前会话
+（或子任务）没有权限直接写入某个目录——这是为隔离性设计的安全机制，
+防止后台任务误改主工作区。
+
+原因一：后台会话未隔离就尝试写入
+--------------------------------
+
+最常见的情况：会话是后台会话（Background Session），但还没通过
+``EnterWorktree`` 建立隔离 worktree，守卫会阻止所有 ``Edit`` 和 ``Write``
+操作。
+
+典型报错：
+
+.. code-block:: text
+
+    This background session hasn't isolated its changes yet.
+    Call EnterWorktree first...
+
+核心矛盾：
+
+* 后台会话若没有 ``EnterWorktree`` 工具（如 ``claude -p`` 非交互方式启动），
+  会陷入「想写入但被拦截」的死局
+* 普通交互式会话也可能被系统误判为后台任务，意外激活 ``bgIsolation`` 守卫
+
+解决方法：
+
+#. 确需后台运行时，用 ``claude --bg --worktree`` 启动，强制进入隔离 worktree
+#. 确认是误判时，在项目根目录或 ``~/.claude/settings.json`` 手动添加下面的
+   配置，然后重启 Claude Code：
+
+   .. code-block:: json
+
+       {
+         "worktree": {
+           "bgIsolation": "none"
+         }
+       }
+
+#. 会话内直接要求 Claude「在 worktree 中工作」，它会调用 ``EnterWorktree``
+   建立隔离环境，之后写入即被允许
+
+原因二：嵌套 worktree 的子代理写入自身隔离区被拒
+------------------------------------------------
+
+父会话已处于 worktree 中，再通过 ``/subtask`` 或 Agent 工具启动带
+``isolation: "worktree"`` 的子代理时，守卫可能出 Bug：错误地把子代理自己的
+worktree 解析成「父会话的 worktree 或基础仓库」，导致子代理无法写入本该
+自由编辑的隔离目录。
+
+解决方法：
+
+* 临时绕过：让子代理先用 ``Write`` 把文件写入会话暂存区（session
+  scratchpad，该路径允许写入），再通过 ``Bash`` 执行 ``python3 script.py``
+  或 ``cp`` 复制到它自己的 worktree
+* 这是已知 Bug（Issue #97495），可关注后续版本修复
 
 .. admonition:: ★ Insight
 
