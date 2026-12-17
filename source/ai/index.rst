@@ -59,8 +59,13 @@ MCP
 
 
 * blender
-    * https://www.blender.org/lab/mcp-server/#addon
-    * 前置：先安装 ``uv`` （安装后自动提供 ``uvx`` 命令）；首次启动会通过 git 拉取仓库并构建，需联网
+    * `Blender MCP Server <https://www.blender.org/lab/mcp-server/#addon>`_
+    * 前置步骤：
+        * 下载并安装 Blender：https://www.blender.org/download/
+        * 安装 MCP Add-on（仅注册 MCP 服务端不够，与 Blender 会话交互需要该插件，且 Blender 需运行并启用）
+            * 方式 A：把插件包拖进 Blender 窗口，需拖两次——第一次添加 Blender Lab 仓库，第二次才安装插件本身；该方式可接收插件更新通知
+            * 方式 B：在扩展面板选择 Install from Disk 从磁盘安装
+        * 安装 ``uv`` （安装后自动提供 ``uvx`` 命令）；首次启动会通过 git 拉取仓库并构建，需联网
 
     .. code-block:: sh
 
