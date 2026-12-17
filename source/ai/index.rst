@@ -58,12 +58,16 @@ MCP
     * `git-mcp <https://github.com/idosal/git-mcp>`_
 
 
-* blander
+* blender
     * https://www.blender.org/lab/mcp-server/#addon
+    * 前置：先安装 ``uv`` （安装后自动提供 ``uvx`` 命令）；首次启动会通过 git 拉取仓库并构建，需联网
 
     .. code-block:: sh
 
-        claude mcp add blender -- uvx --from git+https://projects.blender.org/lab/blender_mcp.git#subdirectory=mcp ble
+        # 安装 uv（提供 uvx）
+        curl -LsSf https://astral.sh/uv/install.sh | sh
+
+        claude mcp add blender -- uvx --from git+https://projects.blender.org/lab/blender_mcp.git#subdirectory=mcp blender-mcp
 
   
     .. code-block:: json
