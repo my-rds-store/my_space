@@ -43,6 +43,13 @@
 待办
 **********
 
+* [ ] 研究消息总线 / 任务信箱类项目
+    * `agent-relay-server <https://github.com/edimuj/agent-relay>`_ ：优先考察；轻量 HTTP 消息总线，跨主机路由，官方 Claude Code 插件 + 实时仪表盘（npm 周下载约 2.7K）
+    * `bot-relay-mcp <https://github.com/Maxlumiere/bot-relay-mcp>`_ ：优先考察；LLM 无关、自托管，持久化收件箱 / 任务队列，本地 SQLite，适合混用 Codex / Cursor
+    * `Pulsar <https://github.com/yocontra/pulsar>`_ ：跨工具、跨主机（Tailscale mesh），带移动端监控
+    * agent-bus 同名项目多：`ericfitz/agentbus <https://github.com/ericfitz/agentbus>`_ 、`zb-ss/agent-group-mcp <https://github.com/zb-ss/agent-group-mcp>`_ 、`alessandrobologna/agent-bus-mcp <https://github.com/alessandrobologna/agent-bus-mcp>`_
+    * 其他：`Claude Bridge <https://github.com/constripacity/Claude-Bridge>`_ （Claude Code 专用跨机中继）、`minymaton <https://github.com/immutlex-dev/minymaton>`_ （Rust 持久化，需 ACK）、agentcourier（端到端加密，PyPI，暂无官方 GitHub）
+
 * [ ] 研究 freefall
     * OpenAI Skydive 的开源替代：语音 + 屏幕的桌面 Agent，可用任意模型。
     * https://github.com/walidboulanouar/freefall
