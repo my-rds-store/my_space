@@ -43,6 +43,10 @@
 待办
 **********
 
+* [ ] 研究 freefall
+    * OpenAI Skydive 的开源替代：语音 + 屏幕的桌面 Agent，可用任意模型。
+    * https://github.com/walidboulanouar/freefall
+
 * [ ] 研究,将绘本转换成动画视频
     * https://github.com/lhlGitHub/hand-drawn-storybook-animation-skill
     * https://github.com/gnipbao/story-to-handdrawn-video
