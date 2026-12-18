@@ -27,13 +27,27 @@ Claude Code 权限与 settings.json 配置
           "Agent",
           "TodoWrite",
           "Skill",
-          "mcp__freecad__*"
+          "mcp__blender__*",
+          "mcp__cua-computer-use__*",
+          "mcp__freecad__*",
+          "mcp__plugin_playwright_playwright__*",
+          "Bash(rm -rf .claude/jobs/*)",
+          "Bash(rm -rf ./build/*)",
+          "Bash(rm -rf ./install/*)"
         ],
+
+        "ask": [
+          "Bash(git push *)",
+          "Bash(gh pr create *)",
+          "Bash(rm -rf ./src/*)"
+        ],
+
         "deny": [
           "Read(~/.ssh/**)",
           "Read(~/.aws/**)",
           "Read(**/.env*)",
-          "Bash(rm -rf:*)",
+          "Bash(rm -rf /*)",
+          "Bash(sudo rm -rf /*)",
           "Bash(git push --force:*)"
         ],
         "additionalDirectories": ["/home/promote/project/2026/o27/模型"]
