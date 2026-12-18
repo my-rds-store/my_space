@@ -33,7 +33,9 @@ Claude Code 权限与 settings.json 配置
           "mcp__plugin_playwright_playwright__*",
           "Bash(rm -rf .claude/jobs/*)",
           "Bash(rm -rf ./build/*)",
-          "Bash(rm -rf ./install/*)"
+          "Bash(rm -rf ./install/*)",
+          "Bash(rm -rf ./.superpowers/*)",
+          "Bash(rm -rf /tmp/*)"
         ],
 
         "ask": [
